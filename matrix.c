@@ -173,9 +173,9 @@ Matrix mat_transpose(Matrix matA) {
 }
 void mat_orthogonalize(Matrix matA) {
     assert(matA->rows == matA->columns);
-    for (int i = 1; i < matA->columns; i++) {
+    for (int i = 0; i < matA->columns; i++) {
         Vector column = mat_copy_column(matA, i);
-        for (int j = 1; j < i; j++) {
+        for (int j = 0; j < i; j++) {
             Vector prevColumn =  mat_copy_column(matA, j);
             vec_multiply_scalar(prevColumn, vec_dot_product(prevColumn, column));
             vec_sub(column, prevColumn);
